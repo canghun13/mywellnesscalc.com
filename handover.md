@@ -1,5 +1,48 @@
 # MyWellnessCalc 작업 인수인계
-> 최종 업데이트: 2026-11-24
+> 최종 업데이트: 2026-12-01
+
+## 2026-12-01 세션 — 주간 점검(앞당겨 진행). 🔴 구글 저점 3주째(일 99~198) / Coverage 45 그대로·**통합 대상 아직 재크롤 0건** / 보강 2건(출처 검증) + FFMI 제목 태그 수정 / 신규 0건 / Bing 3,730
+
+**작업 방식**: 세션 GitHub 연결로 pull·push. 자료: GSC Performance(11-28까지) + Coverage 2종(차트 11-27까지), Bing(12-01), GA4(11-03~11-30).
+
+### 구글
+- 일별 노출 11-11 이후 계속 **99~198**, 평균순위 25~55위, 일별 클릭 11-25에 1건 외 0. 3개월 누적 클릭 61 그대로.
+- 심박 칼로리 툴 6,341 → 6,408(+67, 2주째 같은 폭), 8.5위, 클릭 19. 크레아틴 퀴즈 17클릭·8.7위. MAF 계산기 25.1 → **22.9위**(계속 상승 → 무변경 유지). **FFMI 계산기 33.6 → 39.6 → 41.7위(하락 전환)** → 무변경 목록에서 해제, 이번에 남아 있던 `<h2>…</p>` 태그 오류 수정.
+- GA4 google/organic 19세션(전 창 27), bing 39.
+
+### Coverage (차트 11-27까지)
+- 크롤링됨-미색인 **45 그대로**. 추가 3: `quiz/body-goal-type`(11-17 크롤), `blog/protein-needs-women-over-40`(09-23), **`blog/maf-training-plan`(07-18 크롤본 기준 — 통합 전 버전으로 재분류)**. 빠짐 3: 퀴즈 `weight-loss-rate`, `sleep-type`, `training-zone`.
+- **11-23 이후 재크롤된 URL 0건** → 통합(11-24 배포) 효과는 아직 판단 불가. 발견됨-미색인 2(`best-workout-time`, `cardio-before-or-after-weights` — 후자는 4주째 미크롤).
+
+### Bing — 3,605 → 3,730노출, 클릭 78(전주 81, 창 이동)
+- `zone-2-heart-rate-by-age` **1,055노출·28클릭(4.2위)**. 단일 나이 쿼리 계속 증가(`what is zone 2 cardio for 63-year-old male`, `51 year old man zone 2 heart rate`, `zone 2 for 67 year old`(1.5위)).
+- `alcohol-and-calorie-deficit` 110 → **199**(3.2위), `protein-satiety-appetite-control` 55 → 73.
+- 통합으로 없어진 URL이 Bing엔 아직 남아 있음(`fat-burning-zone-explained` 29, `maf-training-for-beginners` 14, `what-is-vo2-max` 4) — 스텁이 넘겨주므로 조치 불필요.
+
+### 이번 세션 작업 — 출처 없는 페이지 중 Bing 노출 상위 2개 검증·보강 (Sources 미적용 55 → 53)
+1. **`blog/protein-satiety-appetite-control.html`**(Bing 73, 증가 중)
+   - "끼니당 25–30g 문턱" → **Leidy 2015 *AJCN* 리뷰의 "끼니당 약 30g"**으로 교정(원 리뷰는 25g을 말하지 않음). "40g 넘으면 체감" 같은 근거 없는 구체 수치 삭제.
+   - 아침 FAQ "여러 연구가…" → **Leidy 2013 *AJCN* 실제 내용**(과체중 아침결식 여성 20명, 350kcal에 단백질 35g vs 13g, 35g만 그렐린↓·PYY↑·저녁 고지방 간식↓)으로 교체.
+   - 수면 → 그렐린/렙틴 단정 문장을 "짧은 수면은 배고픔 증가와 일관되게 연관"으로 완화(원문 확인 실패, 이번엔 인용 안 함).
+   - FAQ 6개 본문=스키마, Sources 2건, 날짜 표시 "Updated December 2026".
+2. **`tools/detraining-calculator.html`**(Bing 69) — 계산 로직·표 수치는 무변경, 설명 문장만 교정.
+   - Coyle 1984 원문대로: "3주 약 7% 감소, 8~12주에 훈련 시 대비 약 16% 아래에서 평탄, 여전히 비훈련자보다 높음"(기존 "untrained baseline에 접근"은 부정확).
+   - "메타분석상 젊은 성인은 한 달 쉬어도 된다" → 원문(Bosquet 2013, 103연구)에 없는 내용이라 "중단 기간이 길수록 손실 증가, 65세 이상·비활동자에서 더 큼"으로 교체.
+   - Sources 4건(Coyle 1984, Mujika & Padilla 2001 두 편, Bosquet 2013).
+3. **`tools/ffmi-calculator.html`** `<h2>How to increase your FFMI</p>` → `</h2>`(사이트 마지막 남은 1곳).
+- 검증: verify.py 이상 없음, 109페이지 375px 렌더 문제 0.
+
+### 신규 — 0건 (1건 내부 조사 후 기각, 누적 69건)
+- "주당 Zone 2 몇 분" 퀴즈(Bing `how many minutes of zone 2 should a 65 year old woman get`): **자기잠식으로 기각** — `zone-2-heart-rate-training-beginners`(주 150–180분), `zone-2-training-plan`, `zone-2-fitness-level` 퀴즈가 이미 답함. 방금 같은 의도 페이지를 정리한 상황이라 같은 클러스터에 페이지를 늘리지 않음.
+- **판단(전략 변경 아님)**: 구글이 11-23 이후 한 페이지도 재크롤하지 않았고, 11-03 신규 퀴즈는 4주째 미크롤. 이번 주는 새 URL보다 기존 페이지 품질(출처 검증) 쪽이 수익화 기대값이 높다고 봄.
+
+### 💰 / 다음 세션
+1. 구글 일별 노출 회복 여부. 통합 대상 6개·스텁 7개의 재크롤·Coverage 변화.
+2. Sources 미적용 53개 계속 — Bing 노출 순(`protein-needs-women-over-40` 18, `calorie-deficit-calculator` 17, `if-calculator-women` 9 …). **원문 대조 먼저, 본문 수치 교정 포함.**
+3. 통합 효과가 보이면 남은 후보(40대 여성 식단 4개, 퀴즈 쌍) 사용자에게 다시 묻기.
+4. 🔵 사용자 조치(색인 생성 요청): 지난주 대상 6개 중 아직 안 했다면 우선 + `blog/protein-satiety-appetite-control.html`, `tools/detraining-calculator.html`.
+5. 무변경: 심박 칼로리 툴, 크레아틴 퀴즈, MAF 계산기(→ `maf-training-for-beginners` 스텁 링크도 유지). **FFMI 계산기는 해제됨.**
+
 
 ## 2026-11-23~24 세션 — 주간 점검 + 🔵 **같은 의도 페이지 통합 실행(사용자 승인: "후보 6묶음 전부 진행")** / 🔴 크롤링됨-미색인 40 → 45 / 🔴 구글 일별 노출 저점 11일째 / Bing 3,605·클릭 81 / 사이트 116 → **109페이지**
 
