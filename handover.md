@@ -1,5 +1,46 @@
 # MyWellnessCalc 작업 인수인계
-> 최종 업데이트: 2026-12-01
+> 최종 업데이트: 2026-12-08
+
+## 2026-12-08 세션 — 주간 점검(앞당겨 진행). 🟢 **구글 일별 노출 회복세(11-29부터 259~334)·일별 클릭 재개(12-01~05 매일 2~3)** / Coverage 45 그대로 / 보강 3건(툴 페이지 출처 검증) / 신규 0건 / Bing 3,740
+
+**작업 방식**: 컨테이너 교체로 작업 스크립트 재작성 — 이제 `/home/claude/work/bin/`(verify.py, audit.py, mergelib.py). 이전 scratchpad 경로는 사용 안 함. git config(local) 재설정. 자료: GSC Performance(12-05까지) + Coverage 2종(차트 12-04까지), Bing(12-08), GA4(11-10~12-07).
+
+### 구글
+- 일별 노출 11-24~28 114~190 → **11-29 259, 11-30 271, 12-01 298, 12-03 334, 12-05 295**. 평균순위 30~39위. **일별 클릭 12-01부터 매일 2~3건**(11-11 이후 처음). 3개월 누적 클릭 61 → **72**.
+- 심박 칼로리 툴 6,408 → 6,697(+289, 직전 2주 +67보다 회복), 8.9위, 클릭 19 → 21. 크레아틴 퀴즈 클릭 17 → 20. 원인 단정 안 함.
+- 노출 증가 상위가 전부 툴 페이지: `protein-calculator` +475(3,075, 57.8위; `protein intake calculator` 45위, `protein calculator uk` 29위), `running-pace` +109, `zone-2-calculator` +109, `ffmi-calculator` +100, `one-rep-max` +82.
+- **🆕 `quiz/sleep-type` 0 → 78노출, `chronotype quiz` 16.7위·`chronotype test` 15.3위 신규 등장 → 무변경 목록에 추가.** MAF 계산기 22.5위(무변경 유지).
+- `hiit vs sauna` 9.3위(36노출) — 사이트에 sauna 언급 페이지 없음. 신규 후보로 검토 후 기각(아래).
+
+### Coverage (차트 12-04까지)
+- 크롤링됨-미색인 **45 그대로**. `maf-training-plan` 목록에서 빠짐(최종크롤 07-18 그대로라 색인 여부는 이 자료로 모름). `protein-timing-before-after-workout`(07-22 크롤본) 추가.
+- **목록 안에 11-24 이후 크롤 날짜 0건** → 통합 효과 아직 판단 불가.
+- 발견됨-미색인 2 → **1**: `cardio-before-or-after-weights`만 남음(5주째 미크롤, GA4엔 조회 4). `best-workout-time`은 목록에서 빠짐.
+
+### Bing — 3,740노출 / 77클릭(창 이동, 사실상 정체)
+- `zone-2-heart-rate-by-age` **1,205노출·30클릭(4.3위)**, 단일 나이 쿼리 계속 1~3위. `protein-vs-carbs-vs-fat` 197 → 225, `alcohol` 클릭 6 → 8.
+- `how much vitamin d should i take daily` 15 → 37노출(13.5위) — 대상 `how-much-vitamin-d-do-you-need-daily`(11-24 통합·식품표 추가).
+- GA4: google 25세션(전 창 19), bing 35, chatgpt.com 2.
+
+### 이번 세션 작업 — 출처 없는 툴 중 구글 노출 상위 3개 검증·보강 (Sources 미적용 53 → 50)
+1. **`tools/calorie-deficit-calculator.html`**(구글 593노출): "연구들은 사람들이 섭취량을 20~50% 적게 보고한다" → **Lichtman 1992 *NEJM* 실제 결과**(1,200kcal 이하라고 보고한 다이어트 저항 그룹이 실제로 47% 더 먹고 운동은 51% 과대보고)로 교체, Sources 1.
+2. **`tools/calorie-surplus-calculator.html`**(384): FAQ "연구 대부분이 200~500kcal 지지" → **Slater 2019 *Front Nutr* 리뷰의 실제 권고**(1,500~2,000 kJ/일 ≈ 360~480kcal로 시작해 체중·체성분 보고 조정)로 교체, 숙련자 200~300kcal는 판단 문장으로 유지. 계산 로직 무변경. Sources 1.
+3. **`tools/running-pace.html`**(503): FAQ "60대까지 완만" → **Tanaka & Seals 2008 *J Physiol*** 원문(약 35세까지 유지, 50~60세까지 완만, 이후 가파름). Sources 1.
+- FAQ 본문=스키마(set_faq로 동시 생성), verify.py 이상 없음, 109페이지 375px 렌더 문제 0.
+
+### 신규 — 0건 (1건 조사·기각, 누적 70건)
+| 후보 | 판정 |
+|---|---|
+| HIIT vs sauna 글(구글 9.3위 쿼리) | **기각** — 3개월 36노출로 수요 작고, 상위가 사우나 업체(salussaunas, HOTWORX)·Peloton·Nike·BarBend·GoodRx. 사우나는 예전 사우나 계산기 기각 때와 같은 이유로 우리 계산기 영역 밖 |
+- 판단(전략 변경 아님): 구글이 11-24 이후 우리 페이지를 재크롤한 기록이 아직 없고, 11-03 신규 퀴즈가 5주째 미크롤. 이번 주도 출처 검증(구글 노출이 실제로 늘고 있는 툴 페이지)을 우선.
+
+### 💰 / 다음 세션
+1. 구글 회복세 지속 여부(일 300 전후, 클릭 2~3). 심박 칼로리 툴·크레아틴 퀴즈·sleep-type 퀴즈·MAF 계산기 추이.
+2. Coverage — 통합 대상 6개·스텁 7개 재크롤, `cardio-before-or-after-weights` 크롤 여부.
+3. Sources 미적용 50개 계속 — 구글 노출 순: `zone-2-vs-hiit-fat-loss`(94, 28.7위), `why-1rm-calculator-doesnt-match-real-max`(72, **7.4위 — 1페이지**), `protein-calculator-women-over-40`(57), `waist-to-hip-ratio-calculator`(57), `hrv-and-zone-2-training`(48, 12.9위·클릭 2). 원문 대조 먼저.
+4. 🔵 사용자 조치(색인 생성 요청): `tools/calorie-deficit-calculator.html`, `tools/calorie-surplus-calculator.html`, `tools/running-pace.html` + 지난 2주 요청분 중 남은 것.
+5. 무변경: 심박 칼로리 툴, 크레아틴 퀴즈, MAF 계산기, **sleep-type 퀴즈(신규)**.
+
 
 ## 2026-12-01 세션 — 주간 점검(앞당겨 진행). 🔴 구글 저점 3주째(일 99~198) / Coverage 45 그대로·**통합 대상 아직 재크롤 0건** / 보강 2건(출처 검증) + FFMI 제목 태그 수정 / 신규 0건 / Bing 3,730
 
