@@ -1,5 +1,43 @@
 # MyWellnessCalc 작업 인수인계
-> 최종 업데이트: 2026-12-08
+> 최종 업데이트: 2026-12-15
+
+## 2026-12-15 세션 — 주간 점검(앞당겨 진행). 구글 일 234~343 유지·클릭 3개월 72 → 82 / Coverage 45 그대로·**11-24 이후 재크롤 0건(3주째)** / 보강 2건 + 광고 자리표시 잔여 3개 제거 / 신규 0건 / Bing 3,685
+
+**작업 방식**: `/home/claude/work/bin/`(verify.py, audit.py, mergelib.py) 그대로 사용. 자료: GSC Performance(12-12까지) + Coverage 2종(차트 12-11까지), Bing(12-15), GA4(11-17~12-14).
+
+### 구글
+- 일별 노출 12-03~12 **234~343**, 평균순위 22~37위, 일별 클릭 0~3(대부분 1~3). 3개월 누적 클릭 72 → **82**.
+- 클릭원: 심박 칼로리 툴 23(9.1위, 6,984노출 +287), 크레아틴 퀴즈 21(8.4위), **ideal-body-weight 퀴즈 7 → 11(7.5위)**, MAF 계산기 4(22.5 → 25.7위로 하락).
+- 툴 페이지 노출·순위 계속 소폭 개선: protein-calculator 3,570(57.8 → 54.0), running-pace 643(44.9 → 41.7), calorie-deficit 676(56.3 → 51.4), calorie-surplus 452(55.9 → 53.7), zone-2-calculator 551. `sleep-type` 퀴즈 139노출·26.5위(`chronotype quiz` 17.8위) — 무변경 유지.
+
+### Coverage (차트 12-11까지)
+- 크롤링됨-미색인 **45 그대로**. `high-protein-dinner-women-over-40`(09-05 크롤본) 추가, `high-protein-breakfast-women-over-40`은 빠져서 **발견됨-미색인**으로 이동(최종크롤 1970-01-01 표기). 발견됨-미색인 2: 위 1건 + `cardio-before-or-after-weights`(6주째 미크롤).
+- **목록 안에 11-24 이후 크롤 날짜 여전히 0건.** 통합 효과 판단 불가 상태 지속. 원인 단정 안 함.
+
+### Bing — 3,685노출 / 72클릭(창 이동, 정체)
+- `zone-2-heart-rate-by-age` **1,323노출·30클릭**. `how much vitamin d should i take daily` **37 → 78노출(12.8위, 2페이지)** → 아래 보강의 근거.
+- GA4(11-17~12-14): **google 28세션 > bing 27**(10월 이후 처음 역전), 활성 567, 싱가포르 225, chatgpt.com 2.
+
+### 이번 세션 작업
+1. **`blog/how-much-vitamin-d-do-you-need-daily.html` — 맨 위 "Quick answer" 박스**(`.quick-answer`): 질문 그대로 "how much vitamin D should you take daily?"에 5줄로 답함(성인 600 IU, 70세 초과 800 IU, 상한 4,000 IU는 9세부터, 햇빛·생선 적으면 600~800 IU 보충제로 충족, Endocrine Society 2024의 추가 보충 대상 4그룹). **모든 수치는 본문 표·이미 대조된 출처(NIH ODS, Demay 2024)와 동일** — 새 주장 없음. dateModified 12-15.
+2. **`blog/why-1rm-calculator-doesnt-match-real-max.html`(구글 7.4위·1페이지) — 틀린 공식 설명 교정 + Sources 신설**
+   - "Brzycki가 고반복에서 과소추정 → Lombardi 가중" 조언은 **수식과 반대**였음(12회: Epley 1.40×, Brzycki 1.44×, Lombardi 1.28× → 고반복에서 Brzycki가 가장 높고 Lombardi가 가장 낮음). 표·본문·FAQ 모두 교정.
+   - "Epley·Brzycki는 10회에서 같다"는 맞음(둘 다 1.333×) — "양쪽으로 갈라진다"로 보완.
+   - "5~10% 이내로 정확" → **Reynolds 2006 *JSCR***(1·5·10·20RM 비교, 5RM이 가장 정확, 10회 이하 권고)와 **LeSuer 1997**(7개 공식 모두 데드리프트를 평균 9~14% 과소추정)로 교체. "속근 비율" 문장은 "같은 %에서 평균보다 적은 반복을 하는 파워형"으로 완화.
+   - Sources 3(Epley/Brzycki/Lombardi 원전 — one-rep-max 툴과 동일, Reynolds 2006, LeSuer 1997).
+3. **광고 자리표시 잔여 3개 제거**: `blog/index.html`, `quiz/index.html`, `tools/index.html`의 `<div class="ad-banner">Advertisement · Google AdSense</div>` + 해당 CSS. (10-15에 97개 지울 때 클래스명이 `ad-box`가 아니라 빠졌던 것.) **이제 사이트에 "Advertisement" 글자 박스 0개.** 애드센스는 수동 광고 단위 0, 자동 광고 스크립트만 109페이지 head에 있음(12-08 확인).
+- 검증: verify.py 이상 없음, FAQ 본문=스키마, 109페이지 375px 렌더 문제 0. Sources 미적용 50 → 49.
+
+### 신규 — 0건
+- 이번 주 새 후보 검토 없음. 구글이 3주째 우리 URL을 재크롤하지 않고(11-03 신규 퀴즈 6주째 미크롤), 구글 노출은 툴 페이지에서 늘고 있어 기존 페이지 품질 쪽을 계속함. **전략 변경 아님** — 재크롤이 재개되면 신규 재개.
+
+### 다음 세션
+1. 구글 일 300 전후·클릭 1~3 유지 여부. ideal-body-weight 퀴즈 상승(클릭 11) → **무변경 목록 추가 검토**.
+2. Coverage 재크롤 재개 여부(통합 대상 6개, 신규 퀴즈).
+3. Sources 미적용 49개 계속 — `hrv-and-zone-2-training`(구글 12.3위·클릭 2), `zone-2-vs-hiit-fat-loss`, `protein-calculator-women-over-40`, `waist-to-hip-ratio-calculator`.
+4. 🔵 사용자 조치(색인 생성 요청): `blog/why-1rm-calculator-doesnt-match-real-max.html`, `blog/how-much-vitamin-d-do-you-need-daily.html`.
+5. 무변경: 심박 칼로리 툴, 크레아틴 퀴즈, MAF 계산기, sleep-type 퀴즈.
+
 
 ## 2026-12-08 세션 — 주간 점검(앞당겨 진행). 🟢 **구글 일별 노출 회복세(11-29부터 259~334)·일별 클릭 재개(12-01~05 매일 2~3)** / Coverage 45 그대로 / 보강 3건(툴 페이지 출처 검증) / 신규 0건 / Bing 3,740
 

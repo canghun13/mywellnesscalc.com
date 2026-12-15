@@ -69,6 +69,7 @@
     .compare-table tr:nth-child(even) td{background:var(--cream);}
     .article-main{min-width:0;}
     @media(max-width:768px){.article-wrap{grid-template-columns:1fr}}
+  .sources{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);}.sources h2{font-size:1.1rem!important;}.sources ol{color:var(--mid);font-size:.82rem;line-height:1.7;padding-left:1.2rem;}.sources li{margin-bottom:.35rem;}.sources a{color:var(--sage-dark);word-break:break-word;}
   </style>
 <!-- SCHEMA_START -->
 <script type="application/ld+json">
@@ -98,12 +99,54 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"How accurate are 1RM calculators?","acceptedAnswer":{"@type":"Answer","text":"Generally accurate to within 5-10% when the input set was 3-8 reps taken close to failure with good form. Accuracy drops noticeably above 10 reps, since fatigue and muscular endurance start influencing the result as much as raw strength does."}},
-    {"@type":"Question","name":"Why did I fail a lift at my exact calculated 1RM?","acceptedAnswer":{"@type":"Answer","text":"The most common cause is neural fatigue from the warm-up sets, or a working set that was closer to true failure than it felt at the time. Resting 3-5 minutes between heavy warm-up sets and stopping one rep short of failure on the set you use for estimation both improve the estimate's reliability."}},
-    {"@type":"Question","name":"Why is my actual max lower than the calculator predicted?","acceptedAnswer":{"@type":"Answer","text":"This usually means the set used to estimate had more than about 10 reps. Every 1RM formula loses accuracy as rep count climbs, because fatigue accumulates differently than a simple linear relationship. Re-testing with a 3-6 rep set gives a tighter, more reliable estimate."}},
-    {"@type":"Question","name":"Why is my actual max higher than the calculator predicted?","acceptedAnswer":{"@type":"Answer","text":"Some formulas, particularly Brzycki, systematically underestimate for people with a higher proportion of fast-twitch muscle fibers, especially at higher rep counts. Averaging multiple formulas, or weighting the Lombardi formula more heavily for sets over 8 reps, usually closes this gap."}},
-    {"@type":"Question","name":"How often should I retest my 1RM?","acceptedAnswer":{"@type":"Answer","text":"Every 8-12 weeks is a reasonable default for most lifters following a structured program. Testing more often adds fatigue without much new information, since strength doesn't meaningfully change week to week. Recalculate sooner if you've had a deload, an illness, or a significant change in training frequency."}},
-    {"@type":"Question","name":"Is it safe to test a true 1RM?","acceptedAnswer":{"@type":"Answer","text":"It carries more injury risk than submaximal estimation, particularly for beginners or on technical lifts like the squat and bench press. If you do test a true max, use a spotter or safety bars, warm up thoroughly with several ascending sets, and only attempt it after at least a few months of consistent, technically sound training."}}
+    {
+      "@type": "Question",
+      "name": "How accurate are 1RM calculators?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fairly accurate when the input set is low in reps and taken close to failure. In a 2006 study comparing 1-, 5-, 10- and 20-rep tests, the 5-rep test predicted 1RM most accurately, and accuracy dropped at higher reps; the authors advised using no more than 10 reps. Accuracy also varies by lift: in a 1997 study, seven common equations all underestimated the deadlift by about 9–14%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did I fail a lift at my exact calculated 1RM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common cause is neural fatigue from the warm-up sets, or a working set that was closer to true failure than it felt at the time. Resting 3-5 minutes between heavy warm-up sets and stopping one rep short of failure on the set you use for estimation both improve the estimate's reliability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my actual max lower than the calculator predicted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This usually means the set used to estimate had more than about 10 reps. Every 1RM formula loses accuracy as rep count climbs, because fatigue accumulates differently than a simple linear relationship. Re-testing with a 3-6 rep set gives a tighter, more reliable estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my actual max higher than the calculator predicted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common reasons are an estimation set with many reps, a lift the formulas handle poorly (all common equations underestimated the deadlift in a 1997 study), or simply being a lifter who does fewer reps than average at a given percentage of max, which is common in power-oriented lifters. Re-test with a 3-6 rep set, and compare formulas: above 10 reps Brzycki gives the highest estimate and Lombardi the lowest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I retest my 1RM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every 8-12 weeks is a reasonable default for most lifters following a structured program. Testing more often adds fatigue without much new information, since strength doesn't meaningfully change week to week. Recalculate sooner if you've had a deload, an illness, or a significant change in training frequency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to test a true 1RM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It carries more injury risk than submaximal estimation, particularly for beginners or on technical lifts like the squat and bench press. If you do test a true max, use a spotter or safety bars, warm up thoroughly with several ascending sets, and only attempt it after at least a few months of consistent, technically sound training."
+      }
+    }
   ]
 }
 </script>
@@ -148,7 +191,7 @@
         <tbody>
           <tr><td>Missed the lift at the exact predicted weight</td><td>Neural fatigue from warm-ups, or the estimation set was closer to failure than it felt</td><td>Rest 3-5 min between heavy warm-up sets; stop 1 rep short of failure on your test set</td></tr>
           <tr><td>Actual max is well below the estimate</td><td>Estimation set had more than ~10 reps — formula error grows with rep count</td><td>Re-test with a 3-6 rep set for a tighter estimate</td></tr>
-          <tr><td>Actual max is well above the estimate</td><td>Formula bias (Brzycki underestimates high-rep sets) or high fast-twitch fiber ratio</td><td>Average multiple formulas, or weight Lombardi more for sets over 8 reps</td></tr>
+          <tr><td>Actual max is well above the estimate</td><td>The estimation set had many reps, you are a power-type lifter who does fewer reps at a given % of max, or the lift was a deadlift</td><td>Re-test with a 3-6 rep set and compare formulas; at high reps Lombardi gives the lowest estimate and Brzycki the highest</td></tr>
           <tr><td>Right on some lifts, off on others</td><td>Technique-limited lifts don't follow the same fatigue curve as simpler ones</td><td>Trust the estimate less for squat/bench, more for machine or single-joint lifts</td></tr>
           <tr><td>Was accurate before, feels wrong now</td><td>The estimate is only as fresh as the set it came from — strength shifts with training phase</td><td>Recalculate from a recent set rather than reusing an old number</td></tr>
         </tbody>
@@ -164,10 +207,10 @@
       <p>Every 1RM formula (Epley, Brzycki, Lombardi, and others) is built on the same underlying assumption: that the relationship between reps performed and percentage of your true max follows a predictable curve. That assumption holds up well for sets of 3-8 reps. Past about 10 reps, muscular endurance and cardiovascular fatigue start contributing to when you fail the set, not just raw strength — and different people's endurance varies far more than their raw strength does. This is why a 15-rep set produces a much less reliable estimate than a 5-rep set, even though both are mathematically valid inputs.</p>
 
       <h2>Why some formulas run higher or lower than others</h2>
-      <p>The most commonly used formulas — Epley and Brzycki — return identical results at exactly 10 reps by design, but diverge below that. Epley tends to estimate slightly higher for low rep counts; Brzycki tends to run more conservative, particularly for sets in the 6-9 rep range. Neither is universally "more correct" — the gap between them is often a reasonable proxy for your own uncertainty range. If your fast-twitch muscle fiber ratio is unusually high (common in explosive, power-oriented lifters), you'll tend to outperform most formulas' predictions, since these formulas are built from average population data.</p>
+      <p>The most commonly used formulas — Epley and Brzycki — give the same result at exactly 10 reps (both multiply the weight by 1.33), and diverge either side of it. Epley tends to estimate slightly higher for low rep counts; Brzycki tends to run more conservative, particularly for sets in the 6-9 rep range. Neither is universally "more correct" — the gap between them is often a reasonable proxy for your own uncertainty range. Above 10 reps the order flips: Brzycki gives the highest estimate and Lombardi the lowest. And because the formulas are built from average data, lifters who manage fewer reps than average at a given percentage of their max — common in explosive, power-oriented lifters — tend to beat the prediction.</p>
 
       <h2>Why technique-heavy lifts are the least predictable</h2>
-      <p>Formulas were originally validated primarily on simpler, more mechanically consistent movements. Lifts with a technical component — squat depth requirements, a paused bench press, a deadlift off a deficit — introduce a variable the formula doesn't account for: how much of your "failure" on a submaximal set was strength-limited versus technique-limited. A leg press or machine chest press estimate will typically track much closer to your true max than a free-weight back squat estimate, simply because there's less technical variance to introduce error.</p>
+      <p>Formulas were originally validated primarily on simpler, more mechanically consistent movements. Lifts with a technical component — squat depth requirements, a paused bench press, a deadlift off a deficit — introduce a variable the formula doesn't account for: how much of your "failure" on a submaximal set was strength-limited versus technique-limited. A leg press or machine chest press estimate will typically track much closer to your true max than a free-weight back squat estimate, simply because there's less technical variance to introduce error. The deadlift is a known outlier: in a 1997 study comparing seven equations, all of them underestimated the deadlift 1RM, by an average of 9–14%.</p>
 
       <div class="highlight-box">
         <h4>How to test a true 1RM safely, if you choose to</h4>
@@ -184,7 +227,7 @@
         <h2>Frequently asked questions</h2>
         <div class="faq-item">
           <div class="faq-q">How accurate are 1RM calculators?</div>
-          <div class="faq-a">Generally accurate to within 5-10% when the input set was 3-8 reps taken close to failure with good form. Accuracy drops noticeably above 10 reps, since fatigue and muscular endurance start influencing the result as much as raw strength does.</div>
+          <div class="faq-a">Fairly accurate when the input set is low in reps and taken close to failure. In a 2006 study comparing 1-, 5-, 10- and 20-rep tests, the 5-rep test predicted 1RM most accurately, and accuracy dropped at higher reps; the authors advised using no more than 10 reps. Accuracy also varies by lift: in a 1997 study, seven common equations all underestimated the deadlift by about 9–14%.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Why did I fail a lift at my exact calculated 1RM?</div>
@@ -196,7 +239,7 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">Why is my actual max higher than the calculator predicted?</div>
-          <div class="faq-a">Some formulas, particularly Brzycki, systematically underestimate for people with a higher proportion of fast-twitch muscle fibers, especially at higher rep counts. Averaging multiple formulas, or weighting the Lombardi formula more heavily for sets over 8 reps, usually closes this gap.</div>
+          <div class="faq-a">The most common reasons are an estimation set with many reps, a lift the formulas handle poorly (all common equations underestimated the deadlift in a 1997 study), or simply being a lifter who does fewer reps than average at a given percentage of max, which is common in power-oriented lifters. Re-test with a 3-6 rep set, and compare formulas: above 10 reps Brzycki gives the highest estimate and Lombardi the lowest.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">How often should I retest my 1RM?</div>
@@ -206,6 +249,15 @@
           <div class="faq-q">Is it safe to test a true 1RM?</div>
           <div class="faq-a">It carries more injury risk than submaximal estimation, particularly for beginners or on technical lifts like the squat and bench press. If you do test a true max, use a spotter or safety bars, warm up thoroughly with several ascending sets, and only attempt it after at least a few months of consistent, technically sound training.</div>
         </div>
+      </div>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li>Epley B. <em>Poundage Chart</em>. Lincoln, NE: Boyd Epley Workout; 1985. — Brzycki M. Strength testing: predicting a one-rep max from reps-to-fatigue. <em>Journal of Physical Education, Recreation &amp; Dance</em> 1993;64(1):88–90. — Lombardi VP. <em>Beginning Weight Training</em>. Dubuque, IA: W.C. Brown; 1989.</li>
+          <li>Reynolds JM, Gordon TJ, Robergs RA. Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry. <em>Journal of Strength and Conditioning Research</em> 2006;20(3):584–592. <a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf" target="_blank" rel="noopener">PDF</a></li>
+          <li>LeSuer DA, McCormick JH, Mayhew JL, Wasserstein RL, Arnold MD. The accuracy of prediction equations for estimating 1-RM performance in the bench press, squat, and deadlift. <em>Journal of Strength and Conditioning Research</em> 1997. Summarised in <a href="https://jssm.org/jssm-08-567.xml-Fulltext" target="_blank" rel="noopener">J Sports Sci Med 2009</a>.</li>
+        </ol>
       </div>
 
       <div class="disclaimer"><strong>Not medical advice.</strong> Maximal-effort lifting carries injury risk. Consult a qualified coach or trainer before attempting a true 1RM test, particularly if you're new to strength training or returning from injury.</div>
